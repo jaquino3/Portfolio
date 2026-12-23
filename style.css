@@ -1,11 +1,14 @@
 /* ==========================================
-GOOGLE FONTS
+   GOOGLE FONTS
 ========================================== */
+
 @import url('https://fonts.googleapis.com/css2?family=Bangers&family=Space+Grotesk:wght@400;500;600;700&family=Caveat:wght@600;700&family=Permanent+Marker&family=Sedgwick+Ave&display=swap');
 
+
 /* ==========================================
-ROOT VARIABLES
+   ROOT VARIABLES
 ========================================== */
+
 :root {
     --red: #ed1c24;
     --dark-red: #a90012;
@@ -17,9 +20,11 @@ ROOT VARIABLES
     --white: #fff8e9;
 }
 
+
 /* ==========================================
-GLOBAL RESET
+   GLOBAL RESET
 ========================================== */
+
 * {
     margin: 0;
     padding: 0;
@@ -34,6 +39,18 @@ body {
     font-size: 17px;
     overflow-x: hidden;
 }
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--cyan);
+    outline-offset: 5px;
+}
+
 
 /* ==========================================
    COMIC BACKGROUND
@@ -50,6 +67,7 @@ body {
     opacity: .32;
     pointer-events: none;
 }
+
 
 /* ==========================================
    TOP BAR
@@ -78,6 +96,7 @@ body {
 .top-label {
     font-size: 13px;
 }
+
 
 /* ==========================================
    NAVIGATION
@@ -134,6 +153,7 @@ body {
     cursor: pointer;
 }
 
+
 /* ==========================================
    HERO SECTION
 ========================================== */
@@ -171,7 +191,9 @@ body {
 }
 
 .hero-content {
+    position: relative;
     z-index: 1;
+    min-width: 0;
 }
 
 .eyebrow,
@@ -181,6 +203,11 @@ body {
     font-weight: 700;
     letter-spacing: 3px;
 }
+
+
+/* ==========================================
+   HERO TYPOGRAPHY
+========================================== */
 
 .hero h1 {
     margin: 25px 0;
@@ -249,12 +276,14 @@ body {
     transform: translate(-3px, -3px);
 }
 
+
 /* ==========================================
    HERO COMIC ART
 ========================================== */
 
 .hero-art {
     min-height: 350px;
+    min-width: 0;
     display: grid;
     place-items: center;
     position: relative;
@@ -309,6 +338,7 @@ body {
     transform: rotate(-8deg);
 }
 
+
 /* ==========================================
    HELLO WORLD GLITCH BURST
 ========================================== */
@@ -319,10 +349,13 @@ body {
     right: -15px;
     width: 125px;
     height: 125px;
+
     display: grid;
     place-items: center;
+
     background: var(--red);
     color: white;
+
     clip-path: polygon(
         50% 0%, 60% 15%, 80% 5%, 82% 25%,
         100% 35%, 85% 50%, 100% 70%,
@@ -331,41 +364,155 @@ body {
         15% 50%, 0% 30%, 25% 25%,
         30% 5%
     );
+
     font-family: 'Bangers', cursive;
     font-size: 29px;
     line-height: 1.05;
     text-align: center;
-    animation: float 3s ease-in-out infinite;
+
     isolation: isolate;
-    z-index: 2;
+    z-index: 5;
+
+    animation:
+        spiderverse-burst 7s infinite,
+        glitch-flicker 4s infinite;
 }
+
+
+/* MAIN TEXT */
+
+.burst-text {
+    display: block;
+    position: relative;
+    z-index: 3;
+    padding: 15px;
+
+    font-family: 'Bangers', cursive;
+    line-height: 1;
+    text-align: center;
+
+    pointer-events: none;
+}
+
+
+/* GLITCH LAYERS */
 
 .burst::before,
 .burst::after {
-    content: "";
+    content: attr(aria-label);
     position: absolute;
     inset: 0;
+
     display: grid;
     place-items: center;
+
     padding: 15px;
-    font-size: 29px;
+
+    font-family: inherit;
+    font-size: inherit;
     line-height: 1.05;
     text-align: center;
+
     pointer-events: none;
-    clip-path: inherit;
+    opacity: 0;
 }
 
 .burst::before {
-    content: "HELLO WORLD!";
-    color: #00eaff;
-    z-index: -1;
+    color: var(--cyan);
+    z-index: 2;
 }
 
 .burst::after {
-    content: "HELLO WORLD!";
-    color: #ff65b5;
-    z-index: -2;
+    color: #ff9acb;
+    z-index: 1;
 }
+
+
+/* ==========================================
+   GLITCH TYPOGRAPHY
+========================================== */
+
+.burst.style-marker .burst-text {
+    font-family: 'Permanent Marker', cursive;
+    letter-spacing: -1px;
+}
+
+.burst.style-caveat .burst-text {
+    font-family: 'Caveat', cursive;
+    font-size: 27px;
+    font-weight: 700;
+}
+
+.burst.style-sedgwick .burst-text {
+    font-family: 'Sedgwick Ave', cursive;
+    font-size: 19px;
+}
+
+.burst.style-space .burst-text {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+.burst.style-comic .burst-text {
+    font-family: 'Bangers', cursive;
+    letter-spacing: 1px;
+}
+
+
+/* ==========================================
+   ACTIVE REALITY DISTORTION
+========================================== */
+
+.burst.glitching::before {
+    opacity: 1;
+    animation: reality-cyan .18s steps(2) infinite;
+}
+
+.burst.glitching::after {
+    opacity: 1;
+    animation: reality-pink .18s steps(2) infinite;
+}
+
+.burst.glitching {
+    animation:
+        float 3s ease-in-out infinite,
+        glitch-flicker .2s steps(2) infinite;
+}
+
+
+/* DISTORTION MODE */
+
+.burst.distort {
+    transform: scale(1.2) skewX(12deg) rotate(-7deg);
+
+    box-shadow:
+        5px 5px 0 var(--cyan),
+        -5px -5px 0 var(--pink),
+        0 0 25px var(--red);
+
+    filter: contrast(2);
+}
+
+
+/* GRAYSCALE MODE */
+
+.burst.grayscale {
+    filter: grayscale(1) contrast(1.5);
+    background: white;
+    color: black;
+}
+
+
+/* RGB TEXT SEPARATION */
+
+.burst.distort .burst-text {
+    text-shadow:
+        4px 0 var(--cyan),
+        -4px 0 var(--pink),
+        0 4px var(--red);
+}
+
 
 /* ==========================================
    GLITCH ANIMATIONS
@@ -381,6 +528,80 @@ body {
     }
 }
 
+@keyframes spiderverse-burst {
+    0%, 85%, 100% {
+        transform: translateY(0) rotate(0deg) scale(1);
+    }
+
+    87% {
+        transform: translateY(-4px) rotate(3deg) scale(1.05);
+    }
+
+    89% {
+        transform: translateY(2px) rotate(-3deg) scale(.98);
+    }
+
+    91% {
+        transform: translateY(-2px) rotate(2deg) scale(1.04);
+    }
+
+    93% {
+        transform: translateY(0) rotate(0deg) scale(1);
+    }
+}
+
+@keyframes glitch-flicker {
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: .95;
+    }
+
+    52% {
+        opacity: .7;
+    }
+
+    54% {
+        opacity: 1;
+    }
+}
+
+@keyframes reality-cyan {
+    0% {
+        transform: translate(5px, -2px);
+        clip-path: inset(10% 0 65% 0);
+    }
+
+    50% {
+        transform: translate(-5px, 2px);
+        clip-path: inset(45% 0 25% 0);
+    }
+
+    100% {
+        transform: translate(3px, 0);
+        clip-path: inset(75% 0 5% 0);
+    }
+}
+
+@keyframes reality-pink {
+    0% {
+        transform: translate(-5px, 2px);
+        clip-path: inset(65% 0 10% 0);
+    }
+
+    50% {
+        transform: translate(5px, -2px);
+        clip-path: inset(20% 0 55% 0);
+    }
+
+    100% {
+        transform: translate(-3px, 0);
+        clip-path: inset(5% 0 75% 0);
+    }
+}
+
 @keyframes spin {
     from {
         transform: rotate(0deg);
@@ -390,6 +611,7 @@ body {
         transform: rotate(360deg);
     }
 }
+
 
 /* ==========================================
    HERO BOTTOM LABELS
@@ -407,6 +629,7 @@ body {
     font-weight: 700;
     color: var(--red);
 }
+
 
 /* ==========================================
    GENERAL SECTIONS
@@ -451,6 +674,7 @@ body {
     line-height: 1.7;
 }
 
+
 /* ==========================================
    ABOUT SECTION
 ========================================== */
@@ -476,6 +700,7 @@ body {
     font-weight: 700;
     letter-spacing: 2px;
 }
+
 
 /* ENGINEER NAMETAG */
 
@@ -521,6 +746,7 @@ body {
     line-height: 1.9;
     margin-bottom: 18px;
 }
+
 
 /* ==========================================
    PROFILE PHOTO
@@ -602,6 +828,7 @@ body {
     font-size: 19px;
     transform: none;
 }
+
 
 /* ==========================================
    PROFESSIONAL ORGANIZATIONS
@@ -689,6 +916,7 @@ body {
     color: white;
 }
 
+
 /* ==========================================
    PROJECTS SECTION
 ========================================== */
@@ -704,6 +932,7 @@ body {
     border: 3px solid white;
     box-shadow: none;
     transition: .3s;
+    min-width: 0;
 }
 
 .project-card:hover {
@@ -796,6 +1025,7 @@ body {
     color: var(--red);
 }
 
+
 /* ==========================================
    SKILLS SECTION
 ========================================== */
@@ -836,6 +1066,7 @@ body {
     color: #e4d6e9;
     line-height: 1.5;
 }
+
 
 /* ==========================================
    CONTACT SECTION
@@ -889,6 +1120,7 @@ body {
     transform: scale(1.05);
 }
 
+
 /* ==========================================
    FOOTER
 ========================================== */
@@ -905,6 +1137,7 @@ footer {
     font-size: 13px;
     letter-spacing: 1px;
 }
+
 
 /* ==========================================
    TABLET RESPONSIVENESS
@@ -944,6 +1177,11 @@ footer {
         font-size: 32px;
     }
 }
+
+
+/* ==========================================
+   SMALLER LAPTOPS AND TABLETS
+========================================== */
 
 @media (max-width: 850px) {
 
@@ -987,11 +1225,14 @@ footer {
     }
 }
 
+
 /* ==========================================
    MOBILE RESPONSIVENESS
 ========================================== */
 
 @media (max-width: 600px) {
+
+    /* TOP BAR */
 
     .top-bar {
         padding: 12px 4%;
@@ -1005,6 +1246,7 @@ footer {
         font-size: 9px;
         letter-spacing: 1px;
     }
+
 
     /* MOBILE NAVIGATION */
 
@@ -1045,6 +1287,7 @@ footer {
     .nav-links a {
         font-size: 16px;
     }
+
 
     /* HERO */
 
@@ -1100,6 +1343,7 @@ footer {
         font-size: 17px;
     }
 
+
     /* HELLO WORLD */
 
     .burst {
@@ -1107,7 +1351,6 @@ footer {
         height: 100px;
         right: -5px;
         font-size: 23px;
-        padding: 12px;
     }
 
     .burst::before,
@@ -1116,9 +1359,14 @@ footer {
         padding: 12px;
     }
 
+    .burst-text {
+        padding: 12px;
+    }
+
     .hero-bottom {
         font-size: 12px;
     }
+
 
     /* GENERAL SECTIONS */
 
@@ -1139,6 +1387,7 @@ footer {
         font-size: 12px;
         letter-spacing: 2px;
     }
+
 
     /* ABOUT */
 
@@ -1166,6 +1415,7 @@ footer {
         font-size: 17px;
         text-align: center;
     }
+
 
     /* ORGANIZATIONS */
 
@@ -1200,6 +1450,7 @@ footer {
         font-size: 13px;
     }
 
+
     /* PROJECTS */
 
     .project-grid {
@@ -1213,6 +1464,7 @@ footer {
     .project-info p {
         font-size: 15px;
     }
+
 
     /* SKILLS */
 
@@ -1232,6 +1484,7 @@ footer {
         font-size: 14px;
     }
 
+
     /* CONTACT */
 
     .contact-panel h2 {
@@ -1247,6 +1500,7 @@ footer {
         padding: 14px 17px;
     }
 
+
     /* FOOTER */
 
     footer {
@@ -1256,6 +1510,7 @@ footer {
         line-height: 1.7;
     }
 }
+
 
 /* ==========================================
    SMALL MOBILE SCREENS
@@ -1286,6 +1541,7 @@ footer {
     }
 }
 
+
 /* ==========================================
    ACCESSIBILITY
 ========================================== */
@@ -1306,4 +1562,16 @@ footer {
         transform: none;
     }
 
+    .burst,
+    .burst::before,
+    .burst::after,
+    .burst-text {
+        animation: none !important;
+        filter: none !important;
+    }
+
+    .burst::before,
+    .burst::after {
+        opacity: 0 !important;
+    }
 }
