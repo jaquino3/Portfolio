@@ -282,7 +282,7 @@ if (helloBurst && !prefersReducedMotion) {
         }
 
 
-        // SEQUENCE 4:
+        // SEQUENCE 4:a
         // FONT CHANGE → RGB GLITCH → DISTORTION
 
         else if (sequence === 3) {
